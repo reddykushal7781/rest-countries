@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
 
-const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, subRegionsList, mode}) => {
+const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, setAreaOrder, subRegionsList, mode}) => {
 
-  const [loading, setLoading] = useState(false);
+  const [curAreaPointer, setCurAreaPointer] = useState('');
+  const [curPopulationPointer, setCurPopulationPointer] = useState('');
 
   function handleChange(e){
     selectContinent(e.target.value);
@@ -21,6 +22,17 @@ const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, subRegions
   function handleChange3(e){
     let val = e.target.value == 'ascend' ? true : false;
     setOrder(val);
+    setAreaOrder(null);
+    setCurAreaPointer('');
+    setCurPopulationPointer(e.target.value);
+  }
+
+  function handleChange4(e){
+    let val = e.target.value == 'ascend' ? true : false;
+    setAreaOrder(val);
+    setOrder(null);
+    setCurPopulationPointer('');
+    setCurAreaPointer(e.target.value);
   }
 
   return (
@@ -34,8 +46,16 @@ const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, subRegions
             </div>
 
             <div className="select self-start ml-[40px] ">
-                <select onChange={(e) => handleChange3(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white dark:bg-[#2b3743] dark:text-white rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} defaultValue=''>
-                    <option value="" disabled hidden>Select the Sorting Order</option>
+                <select value={curAreaPointer} onChange={(e) => handleChange4(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white dark:bg-[#2b3743] dark:text-white rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} >
+                    <option value="" disabled hidden>Area Sorting Order</option>
+                    <option value='ascend'>Ascending</option>
+                    <option value="decend">Descending</option>
+                </select>
+            </div>
+
+            <div className="select self-start ml-[40px] ">
+                <select value={curPopulationPointer} onChange={(e) => handleChange3(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white dark:bg-[#2b3743] dark:text-white rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} >
+                    <option value="" disabled hidden>Population Sorting Order</option>
                     <option value='ascend'>Ascending</option>
                     <option value="decend">Descending</option>
                 </select>

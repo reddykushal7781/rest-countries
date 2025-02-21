@@ -10,6 +10,7 @@ const HomePage = ({data1, modeMain, setModeMain}) => {
     const [subRegion, setSubregion] = useState(null);
     const [subRegionsList, setSubRegionsList] = useState(null);
     const [order, setOrder] = useState(null);
+    const [areaOrder, setAreaOrder] = useState(null);
     const [text, setText] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -92,16 +93,27 @@ const HomePage = ({data1, modeMain, setModeMain}) => {
         
       }
 
+      if(areaOrder !== null){
+
+        if(areaOrder){
+          copyData.sort((a,b) => parseFloat(a["area"]) - parseFloat(b["area"]));
+        }
+        else{
+          copyData.sort((a,b) => parseFloat(b["area"]) - parseFloat(a["area"]));
+        }
+
+      }
+
       setData(copyData);
       setLoading(false);
       
-    }, [continent, text, subRegion, order])
+    }, [continent, text, subRegion, order, areaOrder])
 
 
   return (
     <div className='dark:bg-[#202d36] dark:text-white min-h-screen'>
         <Header handleMode={handleMode} mode={modeMain}/>
-        {!loading && <Navbar selectContinent={setContinent} selectSubRegion={setSubregion} setOrder={setOrder}  setText={setText} subRegionsList={subRegionsList} mode={modeMain}/>}
+        {!loading && <Navbar selectContinent={setContinent} selectSubRegion={setSubregion} setOrder={setOrder} setAreaOrder={setAreaOrder}  setText={setText} subRegionsList={subRegionsList} mode={modeMain}/>}
         {!loading && <List data={data} />}
     </div>
     
