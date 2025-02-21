@@ -1,3 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+    .custom-select::-webkit-scrollbar {
+      width: 8px;
+    }
+  
+    .custom-select::-webkit-scrollbar-thumb {
+      background-color: #202d36;
+      border-radius: 10px;
+    }
+  
+    .custom-select::-webkit-scrollbar-track {
+      background: #4b5b6b;
+    }
+  }

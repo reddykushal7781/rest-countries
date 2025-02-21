@@ -6,6 +6,7 @@ import HomePage from './Pages/HomePage';
 function App() {
 
   const [data, setData] = useState(null);
+  const [mode, setMode] = useState(true);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -17,11 +18,13 @@ function App() {
     }
 
     getData();
+
+    
   }, [])
 
   return (
     <>
-      {!loading && <HomePage data1={data}/>}
+      {!loading && <HomePage data1={data} modeMain={mode} setModeMain={setMode}/>}
     </>
   )
 }

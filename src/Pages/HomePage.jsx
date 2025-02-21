@@ -3,18 +3,40 @@ import Header from '../Components/Header';
 import Navbar from '../Components/Navbar';
 import List from '../Components/List';
 
-const HomePage = ({data1}) => {
+const HomePage = ({data1, modeMain, setModeMain}) => {
 
     const [data, setData] = useState(data1);
-    const [mode, setMode] = useState(true);
     const [continent, setContinent] = useState(null);
+    const [subRegion, setSubregion] = useState(null);
+    const [subRegionsList, setSubRegionsList] = useState(null);
+    const [order, setOrder] = useState(null);
     const [text, setText] = useState(null);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     function handleMode(){
-        setMode(prev => !prev);
+        setModeMain(prev => !prev);
         document.body.classList.toggle("dark");
     }
+
+    useEffect(() => {
+      console.log("In the home page")
+      setLoading(true);
+
+      let copyData = [...data1];
+
+      let ans = new Set();
+
+      copyData = copyData.reduce((acc, ob) => {
+        if(ob["subregion"]){
+          ans.add(ob["subregion"]);
+        }
+        return ob;
+      }, []);
+
+      setSubRegionsList(ans);
+      setLoading(false);
+
+    }, [])
 
     useEffect(() => {
       setLoading(true);
@@ -25,29 +47,61 @@ const HomePage = ({data1}) => {
       if(continent){
 
           copyData = copyData.filter((ob) => {
-            return ob["region"] === continent
+
+            return ob["region"] === continent;
+            
+          })
+
+          let ans = new Set();
+
+          copyData = copyData.reduce((acc, ob) => {
+            if(ob["subregion"]){
+              ans.add(ob["subregion"]);
+            }
+            acc.push(ob);
+            return acc;
+          }, []);
+
+          setSubRegionsList(ans);
+      }
+
+      if(subRegion){
+
+          copyData = copyData.filter((ob) => {
+            return ob["subregion"] === subRegion
           })
 
       }
 
       if(text){
 
-        copyData = copyData.filter((ob) => {
-          return ob["name"]["common"].toLowerCase().includes(text.toLowerCase())
-        })
+          copyData = copyData.filter((ob) => {
+            return ob["name"]["common"].toLowerCase().includes(text.toLowerCase())
+          })
 
+      }
+
+      if(order !== null){
+
+        if(order){
+          copyData.sort((a,b) => a["population"] - b["population"]);
+        }
+        else{
+          copyData.sort((a,b) => b["population"] - a["population"]);
+        }
+        
       }
 
       setData(copyData);
       setLoading(false);
       
-    }, [continent, text])
+    }, [continent, text, subRegion, order])
 
 
   return (
     <div className='dark:bg-[#202d36] dark:text-white min-h-screen'>
-        <Header handleMode={handleMode} mode={mode}/>
-        {!loading && <Navbar selectContinent={setContinent} setText={setText}/>}
+        <Header handleMode={handleMode} mode={modeMain}/>
+        {!loading && <Navbar selectContinent={setContinent} selectSubRegion={setSubregion} setOrder={setOrder}  setText={setText} subRegionsList={subRegionsList} mode={modeMain}/>}
         {!loading && <List data={data} />}
     </div>
     
