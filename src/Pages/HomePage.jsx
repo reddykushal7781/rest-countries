@@ -48,7 +48,7 @@ const HomePage = ({data1}) => {
     <div className='dark:bg-[#202d36] dark:text-white min-h-screen'>
         <Header handleMode={handleMode} mode={mode}/>
         {!loading && <Navbar selectContinent={setContinent} setText={setText}/>}
-        {!loading && <List data={data} continent={continent} />}
+        {!loading && <List data={data} />}
     </div>
     
   )
