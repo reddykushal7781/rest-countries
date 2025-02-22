@@ -1,9 +1,19 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import Header from '../Components/Header';
 import Navbar from '../Components/Navbar';
 import List from '../Components/List';
 
-const HomePage = ({data1, modeMain, setModeMain}) => {
+import { ThemeContext } from '../App.jsx';
+
+const HomePage = ({data1}) => {
+
+    const {mode, toggleMode} = useContext(ThemeContext);
+
+    const ThemeStyles = {
+      backgroundColor: mode ? 'white' : '#202d36',
+      color: mode ? 'black' : 'white'
+    }
+
 
     const [data, setData] = useState(data1);
     const [continent, setContinent] = useState(null);
@@ -15,8 +25,7 @@ const HomePage = ({data1, modeMain, setModeMain}) => {
     const [loading, setLoading] = useState(true);
 
     function handleMode(){
-        setModeMain(prev => !prev);
-        document.body.classList.toggle("dark");
+        toggleMode();
     }
 
     useEffect(() => {
@@ -111,9 +120,12 @@ const HomePage = ({data1, modeMain, setModeMain}) => {
 
 
   return (
-    <div className='dark:bg-[#202d36] dark:text-white min-h-screen'>
-        <Header handleMode={handleMode} mode={modeMain}/>
-        {!loading && <Navbar selectContinent={setContinent} selectSubRegion={setSubregion} setOrder={setOrder} setAreaOrder={setAreaOrder}  setText={setText} subRegionsList={subRegionsList} mode={modeMain}/>}
+    <div 
+    style={ThemeStyles}
+    className=
+    'min-h-screen'>
+        <Header/>
+        {!loading && <Navbar selectContinent={setContinent} selectSubRegion={setSubregion} setOrder={setOrder} setAreaOrder={setAreaOrder}  setText={setText} subRegionsList={subRegionsList} />}
         {!loading && <List data={data} />}
     </div>
     

@@ -1,6 +1,22 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState, useContext } from 'react'
 
-const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, setAreaOrder, subRegionsList, mode}) => {
+import { ThemeContext } from '../App.jsx';
+
+const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, setAreaOrder, subRegionsList}) => {
+
+
+  const {mode} = useContext(ThemeContext);
+      
+  const ThemeStyles = {
+      backgroundColor: mode ? 'white' : '#202d36',
+      color: mode ? 'black' : 'white'
+  }
+  
+  const ThemeStyles2 = {
+    backgroundColor: mode ? 'white' : '#2b3743',
+    color: mode ? 'black' : 'white'
+}
+
 
   const [curAreaPointer, setCurAreaPointer] = useState('');
   const [curPopulationPointer, setCurPopulationPointer] = useState('');
@@ -37,16 +53,16 @@ const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, setAreaOrd
 
   return (
     <>
-        <div className={`nav mt-[30px] flex max-md:flex-col md:justify-between md:px-[60px] items-center dark:bg-[#202d36] dark:text-white gap-[20px]`}>
+        <div style={ThemeStyles} className={`nav mt-[30px] flex max-md:flex-col md:justify-between md:px-[60px] items-center gap-[20px]`}>
 
-            <div className="input flex max-md:w-[80%] h-[50px] dark:bg-[#2b3743] dark:text-white shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)] gap-[20px] relative">
+            <div style={ThemeStyles2} className="input flex max-md:w-[80%] h-[50px]  shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)] gap-[20px] relative">
               <span className='self-center absolute left-[15px]'>{'🔍    '}</span>
-              <input onChange={(e) => handleInputChange(e)} type="text" className='pl-[80px] md:w-[550px] h-[50px] dark:bg-[#2b3743] dark:text-white' placeholder={`Search for a country`} />
+              <input style={ThemeStyles2} onChange={(e) => handleInputChange(e)} type="text" className='pl-[80px] md:w-[550px] h-[50px] ' placeholder={`Search for a country`} />
 
             </div>
 
             <div className="select self-start ml-[40px] ">
-                <select value={curAreaPointer} onChange={(e) => handleChange4(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white dark:bg-[#2b3743] dark:text-white rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} >
+                <select style={ThemeStyles2} value={curAreaPointer} onChange={(e) => handleChange4(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white  rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} >
                     <option value="" disabled hidden>Area Sorting Order</option>
                     <option value='ascend'>Ascending</option>
                     <option value="decend">Descending</option>
@@ -54,7 +70,7 @@ const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, setAreaOrd
             </div>
 
             <div className="select self-start ml-[40px] ">
-                <select value={curPopulationPointer} onChange={(e) => handleChange3(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white dark:bg-[#2b3743] dark:text-white rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} >
+                <select style={ThemeStyles2} value={curPopulationPointer} onChange={(e) => handleChange3(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white  rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} >
                     <option value="" disabled hidden>Population Sorting Order</option>
                     <option value='ascend'>Ascending</option>
                     <option value="decend">Descending</option>
@@ -63,7 +79,7 @@ const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, setAreaOrd
 
 
             <div className="select self-start ml-[40px] ">
-                <select onChange={(e) => handleChange2(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white dark:bg-[#2b3743] dark:text-white rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} defaultValue=''>
+                <select style={ThemeStyles2} onChange={(e) => handleChange2(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[200px] h-[40px] bg-white  rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} defaultValue=''>
                     <option value="" disabled hidden>Filter by SubRegion</option>
                     {Array.from(subRegionsList).map((element, index) => {
                       return <option value={element} key={index}>{element}</option>
@@ -74,7 +90,7 @@ const Navbar = ({selectContinent, selectSubRegion, setText, setOrder, setAreaOrd
 
 
             <div className="select self-start ml-[40px] ">
-                <select onChange={(e) => handleChange(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[150px] h-[40px] bg-white dark:bg-[#2b3743] dark:text-white rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} defaultValue=''>
+                <select style={ThemeStyles2} onChange={(e) => handleChange(e)} name="countries" className={`${mode ? '' : 'custom-select'} w-[150px] h-[40px] bg-white  rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]`} defaultValue=''>
                     <option value="" disabled hidden>Filter by Region</option>
                     <option value="Africa">Africa</option>
                     <option value="Americas">America</option>

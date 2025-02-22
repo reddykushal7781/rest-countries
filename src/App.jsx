@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 import './App.css';
 import HomePage from './Pages/HomePage';
+import SinglePage from './Pages/SinglePage.jsx';
+import React from 'react';
+
+import {BrowserRouter, Routes, Route} from 'react-router-dom'
+
+
+export const ThemeContext = React.createContext();
 
 
 function App() {
@@ -22,9 +29,24 @@ function App() {
     
   }, [])
 
+  function toggleMode(){
+    setMode((prev) => !prev);
+  }
+
+
   return (
     <>
-      {!loading && <HomePage data1={data} modeMain={mode} setModeMain={setMode}/>}
+    <ThemeContext.Provider value={{mode, toggleMode}} >
+      <BrowserRouter>
+        <Routes>
+        
+          <Route path='/' element={!loading && <HomePage data1={data} />}/>
+          <Route path='/country/:id' element={!loading && <SinglePage data={data}/>}/>
+       
+        </Routes>
+      </BrowserRouter>
+    </ThemeContext.Provider>      
+      
     </>
   )
 }
