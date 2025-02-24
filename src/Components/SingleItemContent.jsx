@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { useContext } from 'react';
 
 import { ThemeContext } from '../App.jsx';
+import { Link } from 'react-router-dom';
 
-const SingleItemContent = ({item}) => {
-    console.log("Hello")
+const SingleItemContent = ({item, borderCountries}) => {
+    // console.log("Hello")
     // const [item, setItem] = useState(item1);
     const {mode, toggleMode} = useContext(ThemeContext);
     
@@ -12,14 +13,14 @@ const SingleItemContent = ({item}) => {
         backgroundColor: mode ? 'white' : '#202d36',
         color: mode ? 'black' : 'white'
     }
-    console.log(item)
+    // console.log(item)
 
     return (
         <>
             <div className="cont flex max-md:flex-col md:gap-[100px] items-center md: justify-center md:mx-[100px] mt-[50px]">
 
                 <div className="imf_cont md:flex-1 flex justify-center">
-                    <img className='w-[80%] h-[400px] md:w-[600px] md:h-[400px]' src={item["flags"]["png"]} alt="" />
+                    <img className='w-[80%] h-[400px] md:w-[600px] md:h-[400px] shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]' src={item["flags"]["png"]} alt="" />
 
                 </div>
 
@@ -53,8 +54,10 @@ const SingleItemContent = ({item}) => {
                     {item["borders"] && <div className="c3 flex flex-col gap-[20px] mb-[50px] md:flex-row">
                         <div className='font-bold min-w-[140px]'>Border Countries:</div>
                         <div className="c4 flex flex-wrap h-auto gap-[20px]">
-                            {item["borders"]?.map((val, index) => (
-                                <div key={index} className='w-[70px] h-[30px] flex justify-center items-center rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]'>{val}</div>
+                            {borderCountries?.map((val, index) => (
+                                <Link to={`/country/${val["ccn3"]}`} key={index}>
+                                    <div key={index} className='w-[70px] h-[30px] flex justify-center items-center rounded-md shadow-[1px_1px_10px_rgba(0,0,0,0.3)] shadow-[-1px_-1px_10px_rgba(0,0,0,0.3)]'>{val["cca3"]}</div>
+                                </Link>
                             ))}
                         </div>
                     </div>}

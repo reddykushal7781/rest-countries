@@ -11,10 +11,19 @@ const SinglePage = ({data}) => {
     console.log("Here SinglePage")
     const {mode, toggleMode} = useContext(ThemeContext);
     const params = useParams();
-    console.log(data);
+
     let item = data.filter((ob) => {
         return ob["ccn3"] == params.id;
-    })
+    });
+    let borders = item[0]["borders"];
+    let borderCountries = null;
+    if(borders != undefined && borders.length != 0){
+        borderCountries = data.filter((ob) => {
+            if(borders.includes(ob["cca3"])){
+                return ob["name"]["common"];
+            }
+        })
+    }
         
     const ThemeStyles = {
         backgroundColor: mode ? 'white' : '#202d36',
@@ -26,7 +35,7 @@ const SinglePage = ({data}) => {
             <div style={ThemeStyles} className='min-h-screen'>
                 <Header/>
                 <NavBar2/>
-                <SingleItemContent item={item[0]}/>
+                <SingleItemContent item={item[0]} borderCountries={borderCountries}/>
             </div>
             
         </>
